@@ -153,6 +153,7 @@ out.innerHTML=h+'<p>Taxable value used: '+f(v)+'</p><ul>'+rows.map(r=>'<li>'+r[0
 <section id="enquire" data-p="quote"><h2>Request a quote</h2>
 <form id="f">
 <label>Your name<input id="n" required></label>
+<label>Email address<input id="em" type="email" required></label>
 <label>Phone number<input id="p" type="tel" required></label>
 <label>What would you like us to source?<select id="cat" required><option value="">Choose a category</option><option>Cars and SUVs</option><option>Electric and hybrid vehicles</option><option>Motorcycles</option><option>Vans and pickups</option><option>Lorries and HGVs</option><option>Agricultural tractors and vehicles</option><option>Balers, farm machinery and attachments</option><option>Construction and handling machinery</option><option>Trailers</option><option>Tools, spare parts and industrial equipment</option><option>Something else</option></select></label>
 <label>How many?<input id="qty" type="number" min="1" value="1" required></label>
@@ -180,9 +181,11 @@ cat.addEventListener('change',fill);fill()})();
 .fg img{width:6rem}.fg p{color:#cbd5e1;max-width:22rem}.fb{border-top:1px solid #2a3644;margin-top:2rem;padding-top:1rem;font-size:.85rem;color:#94a3b8}
 @media(max-width:40rem){.fg{grid-template-columns:1fr}}
 </style>
-<button>Write the email</button>
+<input id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<button id="send">Send enquiry</button>
+<p id="msg" role="status"></p>
 </form>
-<p>This opens your email app. You can also write to <a style="color:inherit" href="mailto:exports@lordglobal.co.uk">exports@lordglobal.co.uk</a>.</p>
+<p><small>Your details are sent to us through FormSubmit, a form-to-email service, and used to answer your enquiry. You can also email <a style="color:inherit" href="mailto:exports@lordglobal.co.uk">exports@lordglobal.co.uk</a>.</small></p>
 </section>
 </main>
 <footer><div class="w fg">
@@ -234,9 +237,15 @@ addEventListener('resize',()=>{size();if(still)draw(0)});size();requestAnimation
 })();
 </script>
 <script>
-const v=id=>document.getElementById(id).value;
-document.getElementById('f').onsubmit=e=>{e.preventDefault();
-location.href='mailto:exports@lordglobal.co.uk?subject=Vehicle enquiry&body='+encodeURIComponent('Category: '+v('cat')+'\nQuantity: '+v('qty')+'\nMake and model: '+(v('mk')||'Open to options')+'\nCondition: '+v('con')+'\nMaximum age: '+v('yr')+'\nFuel: '+v('fuel')+'\nNeeded: '+v('when')+'\nTotal budget: GBP '+v('bud')+'\nBudget covers shipping and import charges: '+v('inc')+'\n\n'+v('m')+'\n\n'+v('n')+'\n'+v('p'))};
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value,msg=document.getElementById('msg'),btn=document.getElementById('send');
+btn.disabled=true;msg.textContent='Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/exports@lordglobal.co.uk',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({_subject:'Quote request: '+v('cat'),_template:'table',_honey:v('hp'),Name:v('n'),email:v('em'),Phone:v('p'),Category:v('cat'),Quantity:v('qty'),'Make and model':v('mk')||'Open to options',Condition:v('con'),'Maximum age':v('yr'),Fuel:v('fuel'),Needed:v('when'),'Total budget (GBP)':v('bud'),'Budget covers shipping and import charges':v('inc'),Notes:v('m')})});
+const d=await r.json();if(!r.ok||String(d.success)!=='true')throw 0;
+e.target.reset();document.getElementById('cat').dispatchEvent(new Event('change'));msg.textContent='Thank you. Your enquiry has been sent.'}
+catch(x){msg.textContent='Sorry, that did not send. Please email exports@lordglobal.co.uk instead.'}
+btn.disabled=false};
 </script>
 <script>
 function show(){const ids=['home','services','duty','about','quote','contact'];let h=location.hash.slice(1);if(!ids.includes(h))h='home';
