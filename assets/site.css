@@ -74,3 +74,10 @@ main h1{font-size:1.9rem;font-stretch:112%;line-height:1.2;max-width:none;margin
 nav .w>div a#lang{border:1px solid #64748b;padding:3px}
 nav .w{max-width:82rem}
 @media(max-width:45rem){nav{padding:.5rem 0}nav .logo{width:12rem}nav .w,nav .w>div{gap:.15rem .9rem;font-size:.95rem}}
+.w,nav .w{max-width:77rem}main section>p,main section>ul,main section>ol{max-width:46rem}
+body:not(:has(header)) main>section{max-width:46rem;margin-left:auto;margin-right:auto}
+body:not(:has(header)) main input,body:not(:has(header)) main textarea,body:not(:has(header)) main select{max-width:100%!important}
+body:not(:has(header)) main{padding-bottom:3rem}
+@media(min-width:80rem){header::after{background:linear-gradient(90deg,#111820 calc(50% - 36rem),#111820d9 calc(50% - 12rem),#11182000 calc(50% + 10rem))}}
+@media(min-width:120rem){html{font-size:112.5%}}
+body:not(:has(header)) nav{background:#111820}

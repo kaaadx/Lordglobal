@@ -11,7 +11,7 @@ const legs=route.slice(1).map((b,i)=>({a:route[i],b,d:d3.geoDistance(route[i],b)
 const proj=d3.geoOrthographic().clipAngle(90).precision(.3),path=d3.geoPath(proj,c),cpath=d3.geoPath(proj,cc);
 let w,h,R,cx,cy;
 function size(){const d=Math.min(devicePixelRatio||1,2);w=el.clientWidth;h=el.clientHeight;el.width=w*d;el.height=h*d;c.setTransform(d,0,0,d,0,0);
-const wide=w>720;R=wide?Math.min(w*.5,h*.72):w*.85;cx=wide?w*.66:w*.5;cy=wide?h*.55:h*.64+R*.3;
+const wide=w>720;R=wide?Math.min(w*.5,h*.72,760):w*.85;cx=wide?Math.min(w*.66,w/2+340):w*.5;cy=wide?h*.55:h*.64+R*.3;
 proj.scale(R).translate([cx,cy]);cache.width=el.width;cache.height=el.height;cc.setTransform(d,0,0,d,0,0);ready=false}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function circle(x,y,r){c.beginPath();c.arc(x,y,r,0,7)}
